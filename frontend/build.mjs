@@ -27,6 +27,7 @@ const config = {
   bundle: true,
   format: "esm",
   jsx: "automatic",
+  loader: { ".svg": "dataurl" },
   minify: true,
   target: "es2022",
   plugins: [{

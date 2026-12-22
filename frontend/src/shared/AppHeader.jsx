@@ -1,6 +1,7 @@
 import { useEffect, useReducer } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import NeonLogo from "../home/react-bits/NeonLogo.jsx";
+import wordmark from "./wordmark.svg";
 
 export const brand = "helpMeRead";
 
@@ -31,10 +32,11 @@ export function AppHeader({ sidebar, destination, search, account, pageHistory }
   return <header className="home-nav">
     <div className="home-leading">
       <div className="home-brand" role="img" aria-label={brand}>
-        <span className="home-brand-fallback" aria-hidden="true">{brand}</span>
-        <NeonLogo text={brand} colors={neonColors} baseColor="#a855f7" heat={0.5} radius={1.5}
+        <span className="home-brand-fallback" aria-hidden="true"
+          style={{ "--wordmark": `url(${JSON.stringify(wordmark)})` }} />
+        <NeonLogo src={wordmark} colors={neonColors} baseColor="#a855f7" heat={0.5} radius={1.5}
           softness={0.25} swell={0.1} idle="drift" speed={2} igniteOnClick scale={0.86} dpr={2}
-          fontFamily={'"Caveat", "Bradley Hand", cursive'} fontWeight={700} aria-hidden="true" />
+          intro={false} aria-hidden="true" />
       </div>
       {sidebar}
       <PageHistory {...pageHistory} />

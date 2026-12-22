@@ -27,10 +27,6 @@ body { margin: 0; background: light-dark(#fff, #191d26); }
   pointer-events: none;
 }
 .home-stage > :is(.home-nav, .home-shelves) { pointer-events: auto; }
-.console-home .home-brand:hover .home-brand-fallback {
-  background: linear-gradient(105deg, #a855f7, #5132bd, #50cdee, #a855f7) text;
-  color: transparent;
-}
 
 .console-home :is(.home-search, .home-cover) { color-scheme: light; --home-ink: #25282d; color: var(--home-ink); }
 .console-home .home-icon:hover:not(:disabled) { background: light-dark(#eceef0, #333745); }

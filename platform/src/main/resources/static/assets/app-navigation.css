@@ -33,13 +33,14 @@
 }
 .home-brand-fallback {
   position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  color: #7c34b9;
-  font: 700 27px/1 "Caveat", "Bradley Hand", cursive;
+  inset: 7%;
+  background: linear-gradient(105deg, #63d6fb 12%, #ee91e0 26%, #58d3fa 41%, #4931b3 63%, #a855f7 88%);
+  -webkit-mask: var(--wordmark) center / contain no-repeat;
+  mask: var(--wordmark) center / contain no-repeat;
   pointer-events: none;
 }
+.home-brand .neon-logo-canvas { visibility: hidden; }
+.home-brand:has(canvas[data-rendered]) .neon-logo-canvas { visibility: visible; }
 .home-brand:has(canvas[data-rendered]) .home-brand-fallback { visibility: hidden; }
 .home-leading .home-icon { flex: 0 0 44px; }
 .home-history { display: flex; flex: none; gap: 2px; }
@@ -82,13 +83,11 @@
 @media (max-width: 600px) {
   .home-nav { grid-template-columns: minmax(0, 1fr) auto auto; }
   .home-leading .home-brand { flex-basis: 100px; }
-  .home-brand-fallback { font-size: 22px; }
 }
 
 @media (max-width: 420px) {
   .home-leading { gap: 0; }
   .home-leading .home-icon { width: 36px; flex-basis: 36px; }
-  .home-brand-fallback { font-size: clamp(14px, 5vw, 22px); }
 }
 
 @media (max-width: 350px) {
