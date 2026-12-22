@@ -1,0 +1,31 @@
+[Unit]
+Description=HelpMeRead public HTTPS
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=hmr-public
+Group=hmr-public
+UMask=0077
+RuntimeDirectory=hmr-public
+RuntimeDirectoryMode=0700
+Environment=HMR_HTTPD=/usr/sbin/httpd
+Environment=HMR_MODULES=/usr/lib64/httpd/modules
+EnvironmentFile=/etc/hmr/public.env
+ExecStart=/opt/hmr/venv/bin/python -B /opt/hmr/edge/operations.py serve public
+Restart=on-failure
+RestartSec=30s
+TimeoutStopSec=15s
+KillMode=control-group
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+
+[Install]
+WantedBy=multi-user.target

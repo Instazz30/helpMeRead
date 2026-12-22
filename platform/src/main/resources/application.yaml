@@ -1,0 +1,21 @@
+server:
+  forward-headers-strategy: none
+  address: ${READER_BIND_ADDRESS:127.0.0.1}
+  port: ${READER_PORT:8080}
+  error:
+    include-message: never
+    include-stacktrace: never
+spring:
+  datasource:
+    url: ${READER_DB_URL:jdbc:mysql://127.0.0.1:3307/reader_platform?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true}
+    username: ${READER_DB_USER:reader}
+    password: ${READER_DB_PASSWORD}
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 51MB
+reader:
+  agent-token: ${READER_AGENT_TOKEN:}
+  agent-url: ${READER_AGENT_URL:http://127.0.0.1:8101}
+  storage: ${READER_STORAGE:../.platform/files}
+  secure-cookie: ${READER_SECURE_COOKIE:false}

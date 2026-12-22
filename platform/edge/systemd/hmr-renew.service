@@ -1,0 +1,16 @@
+[Unit]
+Description=Renew HelpMeRead private HTTPS certificate
+After=tailscaled.service
+Wants=tailscaled.service
+ConditionPathExists=/etc/hmr/admin.enabled
+
+[Service]
+Type=oneshot
+UMask=0077
+ExecStart=/opt/hmr/venv/bin/python -B /opt/hmr/edge/operations.py renew
+TimeoutStartSec=210s
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/etc/hmr/tls
+ProtectHome=yes
+PrivateTmp=yes

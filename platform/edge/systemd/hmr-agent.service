@@ -1,0 +1,25 @@
+[Unit]
+Description=HelpMeRead agent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=hmr-agent
+Group=hmr-agent
+WorkingDirectory=/opt/hmr/app
+UMask=0077
+EnvironmentFile=/etc/hmr/agent.env
+ExecStartPre=/usr/bin/test ${READER_MODE} = production
+ExecStartPre=/opt/hmr/agent-venv/bin/python -B -m agent.service_security preflight --port 8101
+ExecStart=/opt/hmr/agent-venv/bin/python -B -m agent.service_security serve --port 8101
+Restart=on-failure
+RestartSec=30s
+TimeoutStopSec=60s
+NoNewPrivileges=yes
+ProtectHome=yes
+ProtectSystem=strict
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

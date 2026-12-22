@@ -1,0 +1,27 @@
+{
+  "name": "helpmeread-frontend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@plantuml/core": "1.2026.10",
+    "@viz-js/viz": "3.32.0",
+    "@xmldom/xmldom": "0.9.12",
+    "flowchart.js": "1.18.1",
+    "framer-motion": "^15.0.2",
+    "katex": "0.19.1",
+    "lucide-react": "^1.89.0",
+    "mermaid": "12.4.1",
+    "papaparse": "5.7.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "vega": "6.4.2",
+    "vega-interpreter": "2.3.2",
+    "vega-lite": "6.5.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

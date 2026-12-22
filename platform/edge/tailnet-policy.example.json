@@ -1,0 +1,93 @@
+{
+  "hosts": {
+    "hmr-server": "100.80.0.8",
+    "hmr-client-1": "100.80.0.21",
+    "hmr-client-2": "100.80.0.22",
+    "hmr-blocked-1": "100.80.0.23"
+  },
+  "grants": [
+    {
+      "src": [
+        "hmr-client-1",
+        "hmr-client-2"
+      ],
+      "dst": [
+        "hmr-server"
+      ],
+      "ip": [
+        "tcp:9443"
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "src": "hmr-client-1",
+      "proto": "tcp",
+      "accept": [
+        "hmr-server:9443"
+      ],
+      "deny": [
+        "hmr-server:22",
+        "hmr-server:80",
+        "hmr-server:3306",
+        "hmr-server:3307",
+        "hmr-server:8080",
+        "hmr-server:8101",
+        "hmr-client-2:22",
+        "hmr-client-2:9443"
+      ]
+    },
+    {
+      "src": "hmr-client-1",
+      "proto": "udp",
+      "deny": [
+        "hmr-server:9443"
+      ]
+    },
+    {
+      "src": "hmr-client-2",
+      "proto": "tcp",
+      "accept": [
+        "hmr-server:9443"
+      ],
+      "deny": [
+        "hmr-server:22",
+        "hmr-server:80",
+        "hmr-server:3306",
+        "hmr-server:3307",
+        "hmr-server:8080",
+        "hmr-server:8101",
+        "hmr-client-1:22",
+        "hmr-client-1:9443"
+      ]
+    },
+    {
+      "src": "hmr-client-2",
+      "proto": "udp",
+      "deny": [
+        "hmr-server:9443"
+      ]
+    },
+    {
+      "src": "hmr-server",
+      "proto": "tcp",
+      "deny": [
+        "hmr-client-1:9443",
+        "hmr-client-2:9443"
+      ]
+    },
+    {
+      "src": "hmr-blocked-1",
+      "proto": "tcp",
+      "deny": [
+        "hmr-server:9443",
+        "hmr-server:22",
+        "hmr-server:80",
+        "hmr-server:3306",
+        "hmr-server:3307",
+        "hmr-server:8080",
+        "hmr-server:8101"
+      ]
+    }
+  ]
+}

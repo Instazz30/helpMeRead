@@ -1,0 +1,17 @@
+.reader/
+__pycache__/
+node_modules/
+.platform/
+platform/target/
+platform/.env
+web/react-build/
+
+# Local exports, generated release bundles and workstation files
+output/
+.DS_Store
+.env
+.env.local
+
+# Retired logo drafts retained locally
+/brand/helpmeread-logo.png
+/brand/helpmeread-logo-v2.png

@@ -1,0 +1,26 @@
+[Unit]
+Description=HelpMeRead java
+After=network-online.target mysqld.service hmr-agent.service
+Wants=network-online.target hmr-agent.service
+
+[Service]
+Type=simple
+User=hmr-java
+Group=hmr-java
+WorkingDirectory=/opt/hmr/app
+UMask=0077
+EnvironmentFile=/etc/hmr/java.env
+ExecStartPre=/usr/bin/test ${READER_MODE} = production
+ExecStartPre=/usr/bin/java -jar /opt/hmr/app/reader-platform.jar preflight
+ExecStart=/usr/bin/java -jar /opt/hmr/app/reader-platform.jar
+Restart=on-failure
+RestartSec=30s
+TimeoutStopSec=60s
+NoNewPrivileges=yes
+ProtectHome=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/hmr-java
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

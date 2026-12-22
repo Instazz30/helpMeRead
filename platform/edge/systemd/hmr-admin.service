@@ -1,0 +1,30 @@
+[Unit]
+Description=HelpMeRead admin HTTPS
+After=network-online.target tailscaled.service
+Wants=network-online.target tailscaled.service
+ConditionPathExists=/etc/hmr/admin.enabled
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=hmr-admin
+Group=hmr-admin
+UMask=0077
+RuntimeDirectory=hmr-admin
+RuntimeDirectoryMode=0700
+Environment=HMR_HTTPD=/usr/sbin/httpd
+Environment=HMR_MODULES=/usr/lib64/httpd/modules
+EnvironmentFile=/etc/hmr/admin.env
+ExecStart=/opt/hmr/venv/bin/python -B /opt/hmr/edge/operations.py serve admin
+Restart=on-failure
+RestartSec=30s
+TimeoutStopSec=15s
+KillMode=control-group
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,19 @@
+[Unit]
+Description=Check HelpMeRead %i configuration without binding HTTP ports
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=hmr-%i
+Group=hmr-%i
+UMask=0077
+RuntimeDirectory=hmr-check-%i
+RuntimeDirectoryMode=0700
+Environment=HMR_HTTPD=/usr/sbin/httpd
+Environment=HMR_MODULES=/usr/lib64/httpd/modules
+EnvironmentFile=/etc/hmr/%i.env
+ExecStart=/opt/hmr/venv/bin/python -B /opt/hmr/edge/operations.py check %i
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes

@@ -1,0 +1,15 @@
+{
+  "operators": ["owner"],
+  "server": "100.80.0.8:9443",
+  "blocked": ["100.80.0.23"],
+  "devices": [
+    {
+      "name": "owner-mac", "operator": "owner", "address": "100.80.0.21",
+      "serial": "11AABB01", "approved": true, "compliant": true, "until": "2027-06-01T00:00:00Z"
+    },
+    {
+      "name": "owner-backup", "operator": "owner", "address": "100.80.0.22",
+      "serial": "11AABB02", "approved": true, "compliant": true, "until": "2027-06-01T00:00:00Z"
+    }
+  ]
+}

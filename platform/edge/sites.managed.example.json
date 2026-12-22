@@ -1,0 +1,5 @@
+{
+  "java_port": 8080,
+  "public": {"origin": "https://read.example.invalid:8443", "listen": "10.20.0.8"},
+  "admin": {"origin": "https://ops-01.sample-net.ts.net:9443", "listen": "100.80.0.8", "network": "tailscale", "revocation": "crl"}
+}

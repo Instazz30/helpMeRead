@@ -1,0 +1,10 @@
+[Unit]
+Description=Check HelpMeRead private HTTPS daily
+
+[Timer]
+OnCalendar=daily
+Persistent=true
+RandomizedDelaySec=20m
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,38 @@
+.home-cover {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 12% 10% 12% 14%;
+  overflow: hidden;
+  border-radius: inherit;
+  border: 1px solid #d9dcdf;
+  background: #fff;
+  color: var(--home-ink, #25282d);
+  font-size: clamp(12px, 1.2vw, 17px);
+}
+.home-cover::before {
+  position: absolute;
+  content: "";
+  inset: 0 0 auto auto;
+  width: 22%;
+  aspect-ratio: 1;
+  background: #e6e8ea;
+  clip-path: polygon(0 0, 100% 100%, 0 100%);
+  pointer-events: none;
+}
+.home-cover-format, .home-cover-title { position: relative; }
+.home-cover-format { color: #60666e; font-size: .68em; font-weight: 600; }
+.home-cover-title { font-weight: 630; line-height: 1.15; }
+
+.home-cover-title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}

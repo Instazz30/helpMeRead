@@ -1,0 +1,59 @@
+# One process per entry. This file is expanded only by gateway.py.
+ServerRoot "@ROOT@"
+DefaultRuntimeDir "@ROOT@"
+DocumentRoot "@ROOT@"
+PidFile httpd.pid
+ErrorLog error.log
+# Routine denials can include private paths and referrers in Apache's error log.
+LogLevel crit
+ServerTokens Prod
+ServerSignature Off
+TraceEnable Off
+AllowEncodedSlashes Off
+HttpProtocolOptions Strict
+Timeout 60
+KeepAliveTimeout 5
+LimitRequestBody @BODY@
+@MODULES@
+ServerName @AUTHORITY@
+Listen @LISTEN@:@PORT@ https
+SSLEngine on
+SSLProtocol all -SSLv3 -TLSv1 -TLSv1.1
+SSLSessionCache none
+SSLSessionTickets Off
+SSLCertificateFile "@CERTS@/server.crt"
+SSLCertificateKeyFile "@CERTS@/server.key"
+@CLIENT_TLS@
+<Directory />
+    AllowOverride None
+    Require all denied
+</Directory>
+<Location "/">
+    <RequireAll>
+        Require expr "tolower(ssl('SSL_TLS_SNI')) == '@HOST@'"
+        Require expr "@HOST_CHECK@"
+        @DEVICE_CHECK@
+        @ROUTES@
+    </RequireAll>
+</Location>
+
+ProxyRequests Off
+ProxyPreserveHost On
+ProxyAddHeaders Off
+ProxyTimeout 300
+RequestHeader unset Forwarded
+RequestHeader unset X-Real-IP
+RequestHeader unset X-Forwarded-Host
+RequestHeader unset X-Forwarded-Port
+RequestHeader unset X-Forwarded-Server
+RequestHeader unset X-Forwarded-Prefix
+RequestHeader unset X-Forwarded-Client-Cert
+RequestHeader unset X-Reader-Entry
+RequestHeader unset Proxy-Authorization
+RequestHeader set Host "@AUTHORITY@"
+RequestHeader set X-Forwarded-Proto "https"
+RequestHeader set X-Forwarded-For "expr=%{CONN_REMOTE_ADDR}"
+RequestHeader set X-Reader-Proxy-Token "${HMR_EDGE_TOKEN}"
+Header always unset X-Reader-Proxy-Token
+Header onsuccess unset X-Reader-Proxy-Token
+ProxyPass "/" "http://127.0.0.1:@JAVA@/" connectiontimeout=5
